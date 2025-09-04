@@ -1,0 +1,110 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cml2netbox"
+version = "0.1.0"
+description = "A command-line interface for synchronizing Cisco Modeling Labs (CML) topologies and device types with NetBox"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Hank Preston", email = "hank.preston@gmail.com"}
+]
+maintainers = [
+    {name = "Hank Preston", email = "hank.preston@gmail.com"}
+]
+keywords = ["cisco", "cml", "netbox", "ipam", "dcim", "network", "automation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: System Administrators",
+    "Intended Audience :: Telecommunications Industry",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Networking",
+    "Topic :: System :: Systems Administration",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "click>=8.0.0",
+    "requests>=2.25.0",
+    "pyyaml>=6.0",
+    "rich>=12.0.0",
+    "pynetbox>=7.5.0",
+    "python-dotenv>=1.0.0",
+    "virl2_client>=2.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=22.0.0",
+    "flake8>=5.0.0",
+    "mypy>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/hpreston/cml2netbox"
+Repository = "https://github.com/hpreston/cml2netbox"
+Documentation = "https://github.com/hpreston/cml2netbox#readme"
+"Bug Tracker" = "https://github.com/hpreston/cml2netbox/issues"
+
+[project.scripts]
+cml2netbox = "cml2netbox_pkg.cli:cml2netbox"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cml2netbox_pkg*"]
+
+[tool.setuptools.package-dir]
+"cml2netbox_pkg" = "cml2netbox_pkg"
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q --strict-markers"
+testpaths = [
+    "tests",
+]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
