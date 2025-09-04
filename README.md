@@ -50,6 +50,7 @@ Here are some specifics about how objects are created in NetBox that are importa
 * A NetBox Manufacture of `CML` is created and used for all device types
 * A NetBox Device Role of `CML Node` is created and used for devices 
 * A NetBox Site will be created for the CML Lab Name/Title, all deviecs will be added to this site
+* If NetBox does NOT have a matching Device Type for the CML Node Definition of a device being synchronized, cml2netbox will try to add it on demand.
 * IP addresses are created based on the Day 0 config assigned to nodes, not what is operationally configured.  
     > IP address creation is supported for the following node types: 
     > 
@@ -128,6 +129,29 @@ cml2netbox sync lab
 
 # Sync device types 
 cml2netbox sync device-types
+```
+
+### Logging and Output
+cml2netbox generates a detailed log file for each job run.  The log file will be stored in the working directory and named like `20250904-134758-cml2netbox.log`, where the timestamp of the job run is the first part of the log name. 
+
+By default, the log level is set to INFO. If you'd like to enable DEBUG logging, run the command with the verbose flag. 
+
+```shell
+cml2netbox --verbose sync lab
+```
+
+The command output of cml2netbox is simple and straightforward. For example: 
+
+```shell
+cml2netbox sync lab   
+
+🔄 Starting lab topology synchronization...
+📡 CML Server: https://10.1.20.11
+🗄️  NetBox Server: http://10.1.20.101
+🧪 Lab Name: DEMO 01
+Beginning lab synchronization now.
+Adding 1 nodes from CML lab 'DEMO 01' to NetBox
+Adding cables for 1 nodes from CML lab 'DEMO 01' to NetBox
 ```
 
 ## Development
