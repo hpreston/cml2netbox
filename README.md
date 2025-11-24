@@ -14,9 +14,17 @@ CML2NetBox is a tool that helps bridge the gap between Cisco Modeling Labs (CML)
 
 ## Installation
 
+### Using pip
+
+The easiest way to install CML2NetBox is via pip:
+
+```bash
+pip install cml2netbox
+```
+
 ### From Source
 
-> Note: A bash script,  `setup.sh`, is included in the project that will create the Python venv and install cml2netbox in development mode. It is provided for convenience.
+> Note: A bash script, `setup.sh`, is included in the project that will create the Python venv and install cml2netbox in development mode. It is provided for convenience.
 
 1. Clone the repository:
 ```bash
@@ -34,13 +42,6 @@ source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 ```bash
 pip install -e .
 ```
-
-<!-- Not published to PyPi yet, hiding these instructions
-### Using pip (when published)
-
-```bash
-pip install cml2netbox
-``` -->
 
 ## Usage
 
