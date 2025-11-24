@@ -236,6 +236,11 @@ def _extract_interface_details_from_linuxip_config(config: str) -> Dict[str, Any
     """
     logger.debug("Parsing Linux-like configuration for interface details")
 
+    # Note: Remove all comments from the config before processing
+    config = "\n".join(
+        line.strip() for line in config.split("\n") if not line.strip().startswith("#")
+    )
+
     interfaces = {}
 
     # Pattern to match various forms of ip address add commands:

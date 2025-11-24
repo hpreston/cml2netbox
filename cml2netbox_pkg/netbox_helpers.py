@@ -206,7 +206,7 @@ def update_device_interfaces_from_cml_node(
             logger.warning(
                 f"Interface '{interface}' not found in NetBox for device {device.name}"
             )
-            nb_interface = create_device_interface_from_cml_node(device, interface)
+            nb_interface = create_device_interface_from_cml_node(nb, device, interface)
             if nb_interface is None:
                 logger.error(
                     f"Failed to create interface '{interface}' for device {device.name}"
@@ -351,7 +351,7 @@ def update_primary_ipv4_address_from_cml_node(
         return None
 
     # Find the IP address in NetBox
-    ip_address = nb.ipam.ip_addresses.get(address=primary_ip)
+    ip_address = nb.ipam.ip_addresses.get(address=primary_ip, device_id=device.id)
     if not ip_address:
         logger.error(f"Primary IP address {primary_ip} not found in NetBox")
         return None
