@@ -5,6 +5,6 @@ A command-line interface for synchronizing Cisco Modeling Labs (CML)
 topologies and device types with NetBox.
 """
 
-__version__ = "0.1.0"
-__author__ = "Your Name"
-__email__ = "your.email@example.com"
+__version__ = "0.1.1"
+__author__ = "Hank Preston"
+__email__ = "hank.preston@gmail.com"
